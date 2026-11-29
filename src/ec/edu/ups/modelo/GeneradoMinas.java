@@ -3,10 +3,9 @@ package ec.edu.ups.modelo;
 import java.io.Serializable;
 import java.util.Random;
 
-/**
- * Clase encargada de distribuir aleatoriamente las minas en la matriz
- * y calcular la cantidad de minas adyacentes para cada casilla.
- */
+
+// Clase encargada de distribuir aleatoriamente las minas en la matriz y calcular la cantidad de minas adyacentes para cada casilla.
+
 public class GeneradoMinas implements Serializable {
     private static final long serialVersionUID = 1L;
     private final Random random;
@@ -38,9 +37,7 @@ public class GeneradoMinas implements Serializable {
     }
 
     /**
-     * Calcula y asigna el número de minas adyacentes (incluyendo diagonales)
-     * para cada casilla del tablero.
-     *
+     * Calcula y asigna el número de minas adyacentes (incluyendo diagonales) para cada casilla del tablero.
      * @param casillas Matriz de casillas del tablero
      */
     public void calcularMinasAdyacentes(Casilla[][] casillas) {
@@ -57,9 +54,9 @@ public class GeneradoMinas implements Serializable {
         }
     }
 
-    /**
-     * Cuenta las minas en las 8 posiciones vecinas (ortogonales y diagonales).
-     */
+    
+    // Cuenta las minas en las 8 posiciones vecinas (ortogonales y diagonales).
+   
     private int contarMinasAlrededor(Casilla[][] casillas, int fila, int columna) {
         int contador = 0;
         int filas = casillas.length;

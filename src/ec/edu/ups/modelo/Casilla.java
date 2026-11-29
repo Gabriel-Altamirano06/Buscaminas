@@ -2,10 +2,10 @@ package ec.edu.ups.modelo;
 
 import java.io.Serializable;
 
-/**
- * Representa una celda individual dentro del tablero de Buscaminas.
- * Implementa Serializable para permitir el guardado y carga del estado del juego.
- */
+
+// Representa una celda individual dentro del tablero de Buscaminas.
+// Implementa Serializable para permitir el guardado y carga del estado del juego.
+
 public class Casilla implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -73,9 +73,8 @@ public class Casilla implements Serializable {
         this.minasAdyacentes = minasAdyacentes;
     }
 
-    /**
-     * Alterna la marca (bandera) de sospecha de mina si la casilla no está descubierta.
-     */
+    
+    // Alterna la marca (bandera) de sospecha de mina si la casilla no está descubierta.
     public void alternarMarca() {
         if (!this.descubierta) {
             this.marcada = !this.marcada;

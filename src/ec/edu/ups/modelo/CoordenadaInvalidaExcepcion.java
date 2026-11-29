@@ -1,9 +1,8 @@
 package ec.edu.ups.modelo;
 
-/**
- * Excepcion personalizada que se lanza cuando el jugador escribe una
- * coordenada o un comando con formato incorrecto (por ejemplo "Z99", "5A" o "hola").
- */
+
+// Excepcion personalizada que se lanza cuando el jugador escribe una coordenada o un comando con formato incorrecto.
+
 public class CoordenadaInvalidaExcepcion extends Exception {
     private static final long serialVersionUID = 1L;
 

@@ -2,10 +2,9 @@ package ec.edu.ups.modelo;
 
 import java.io.Serializable;
 
-/**
- * Representa al jugador de la partida, almacenando su nombre,
- * movimientos realizados y estado de la partida.
- */
+
+// Representa al jugador de la partida, almacenando su nombre, movimientos realizados y estado de la partida.
+
 public class Jugador implements Serializable {
     private static final long serialVersionUID = 1L;
 

@@ -2,10 +2,9 @@ package ec.edu.ups.modelo;
 
 import java.io.Serializable;
 
-/**
- * Gestiona la matriz 10x10 de casillas, el descubrimiento, la expansión recursiva
- * de áreas vacías, el marcado de minas y la verificación de victoria/derrota.
- */
+
+ // Gestiona la matriz 10x10 de casillas, el descubrimiento, la expansión recursiva de áreas vacías, el marcado de minas y la verificación de victoria/derrota.
+
 public class Tablero implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -26,9 +25,9 @@ public class Tablero implements Serializable {
         inicializarTablero();
     }
 
-    /**
-     * Inicializa la matriz 10x10, coloca las 10 minas y calcula las adyacencias.
-     */
+    
+     // Inicializa la matriz 10x10, coloca las 10 minas y calcula las adyacencias.
+    
     public void inicializarTablero() {
         this.minaDetonada = false;
         this.casillasSegurasDescubiertas = 0;
@@ -44,9 +43,7 @@ public class Tablero implements Serializable {
     }
 
     /**
-     * Descubre la casilla en (fila, columna). Si está vacía (0 minas adyacentes),
-     * expande automáticamente todas las casillas vecinas vacías.
-     *
+     * Descubre la casilla en (fila, columna). Si está vacía (0 minas adyacentes), expande automáticamente todas las casillas vecinas vacías.
      * @param fila Índice de fila (0 a 9)
      * @param columna Índice de columna (0 a 9)
      * @return true si el juego continúa; false si se descubrió una mina
@@ -78,10 +75,9 @@ public class Tablero implements Serializable {
         return true;
     }
 
-    /**
-     * Expansión recursiva (Flood Fill) para revelar casillas vacías conectadas
-     * hasta encontrar bordes con números.
-     */
+    
+     // Expansión recursiva (Flood Fill) para revelar casillas vacías conectadas hasta encontrar bordes con números.
+     
     private void expandirCasillasVacias(int fila, int columna) {
         if (!esCoordenadaValida(fila, columna)) {
             return;
@@ -107,9 +103,9 @@ public class Tablero implements Serializable {
         }
     }
 
-    /**
-     * Marca o desmarca una casilla como sospechosa de contener mina.
-     */
+    
+     // Marca o desmarca una casilla como sospechosa de contener mina.
+     
     public void marcarPosibleMina(int fila, int columna)
             throws ArrayIndexOutOfBoundsException, CasillaYaDescubiertaExcepcion {
         validarCoordenadas(fila, columna);
@@ -123,16 +119,16 @@ public class Tablero implements Serializable {
         actual.alternarMarca();
     }
 
-    /**
-     * Verifica si el jugador ha perdido (detonó una mina).
-     */
+    
+    // Verifica si el jugador ha perdido (detonó una mina).
+     
     public boolean esDerrota() {
         return minaDetonada;
     }
 
-    /**
-     * Verifica si el jugador ha ganado (descubrió las 90 casillas sin mina).
-     */
+    
+     // Verifica si el jugador ha ganado (descubrió las 90 casillas sin mina).
+     
     public boolean esVictoria() {
         int totalSeguras = (FILAS * COLUMNAS) - TOTAL_MINAS;
         return !minaDetonada && casillasSegurasDescubiertas == totalSeguras;
