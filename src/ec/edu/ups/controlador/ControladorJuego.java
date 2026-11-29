@@ -11,11 +11,9 @@ import ec.edu.ups.vista.VistaConsola;
 
 import java.io.IOException;
 
-/**
- * CONTROLADOR del patron MVC.
- * Recibe las acciones del usuario, coordina el modelo
- * y solicita a la vista que muestre los resultados.
- */
+
+// Controlador del patron MVC.
+// Coordina la vista, el modelo y la persistencia.
 public class ControladorJuego {
 
     private final VistaConsola vista;
@@ -71,7 +69,7 @@ public class ControladorJuego {
 
         String nombre = vista.pedirNombre();
 
-        if (nombre.isEmpty()) {
+        if (nombre == null || nombre.trim().isEmpty()) {
             nombre = "Jugador";
         }
 
@@ -174,21 +172,17 @@ public class ControladorJuego {
 
     // ---------------------- PROCESAMIENTO DE COMANDOS ----------------------
 
- 
-    // Interpreta los comandos escritos por el jugador.
-    // Utiliza AccionJuego como clase padre para ejecutar diferentes acciones mediante polimorfismo.
-     
     private boolean procesarComando(String entrada)
             throws CoordenadaInvalidaExcepcion,
             CasillaYaDescubiertaExcepcion {
 
-        if (entrada == null || entrada.isEmpty()) {
+        if (entrada == null || entrada.trim().isEmpty()) {
 
             throw new CoordenadaInvalidaExcepcion(
                     "No escribiste nada. Ejemplo: D A5");
         }
 
-        String[] partes = entrada.split("\\s+");
+        String[] partes = entrada.trim().split("\\s+");
 
         String comando = partes[0].toUpperCase();
 
@@ -209,48 +203,51 @@ public class ControladorJuego {
                         "Formato correcto: D A5 o M B7.");
             }
 
-            int[] posicion = convertirCoordenada(partes[1]);
-
-            AccionJuego accion;
-
-            if (comando.equals("D")) {
-
-                accion = new AccionDescubrir();
-
-            } else {
-
-                accion = new AccionMarcar();
-            }
-
-            // Polimorfismo: se ejecuta la implementacion
-            // correspondiente al tipo de accion seleccionado.
-            accion.ejecutar(
-                    tablero,
-                    jugador,
-                    posicion[0],
-                    posicion[1]);
+            ejecutarAccion(comando, partes[1]);
 
             return true;
         }
 
-        // Tambien permite escribir directamente una coordenada.
+        // Una coordenada sin comando significa descubrir.
         if (partes.length == 1) {
 
-            int[] posicion = convertirCoordenada(partes[0]);
-
-            AccionJuego accion = new AccionDescubrir();
-
-            accion.ejecutar(
-                    tablero,
-                    jugador,
-                    posicion[0],
-                    posicion[1]);
+            ejecutarAccion("D", partes[0]);
 
             return true;
         }
 
         throw new CoordenadaInvalidaExcepcion(
                 "Comando desconocido: " + partes[0]);
+    }
+
+    
+     // Metodo reutilizable que convierte la coordenada, selecciona la accion y la ejecuta.
+     // Aplica DRY y polimorfismo.
+
+    private void ejecutarAccion(
+            String comando,
+            String coordenada)
+            throws CoordenadaInvalidaExcepcion,
+            CasillaYaDescubiertaExcepcion {
+
+        int[] posicion = convertirCoordenada(coordenada);
+
+        AccionJuego accion;
+
+        if (comando.equals("M")) {
+
+            accion = new AccionMarcar();
+
+        } else {
+
+            accion = new AccionDescubrir();
+        }
+
+        accion.ejecutar(
+                tablero,
+                jugador,
+                posicion[0],
+                posicion[1]);
     }
 
     // ---------------------- PERSISTENCIA ----------------------
@@ -275,7 +272,6 @@ public class ControladorJuego {
 
     // ---------------------- COORDENADAS ----------------------
 
-// Convierte una coordenada como A5 en indices de matriz. Filas: A-J. Columnas: 1-10.
     private int[] convertirCoordenada(String texto)
             throws CoordenadaInvalidaExcepcion {
 
