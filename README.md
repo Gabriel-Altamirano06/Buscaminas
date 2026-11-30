@@ -20,17 +20,20 @@ El proyecto utiliza Programación Orientada a Objetos y el patrón Modelo-Vista-
 
 ## Estructura del proyecto
 
-El código está organizado en los siguientes paquetes:
+El proyecto utiliza una organización por paquetes basada en el patrón Modelo-Vista-Controlador (MVC).
 
-- **ec.edu.ups:** contiene la clase principal `Juego.java`.
-- **controlador:** contiene `ControladorJuego.java`, encargado de coordinar el funcionamiento del juego.
-- **modelo:** contiene las clases `Casilla`, `Tablero`, `GeneradoMinas`, `Jugador` y `Partida`, además de las excepciones personalizadas.
-- **vista:** contiene `VistaConsola.java`, encargada de mostrar el menú, las instrucciones y el tablero.
-- **persistencia:** contiene `GestorArchivos.java`, encargado de guardar y cargar las partidas.
+- **ec.edu.ups:** contiene la clase principal Juego.java.
+- **controlador:** contiene ControladorJuego.java y las clases AccionJuego, AccionDescubrir y AccionMarcar, que implementan la herencia y el polimorfismo.
+- **modelo:** contiene Casilla, Tablero, GeneradoMinas, Jugador y Partida, además de las excepciones personalizadas.
+- **vista:** contiene VistaConsola.java, encargada de la interacción con el usuario.
+- **persistencia:** contiene GestorArchivos.java, encargado de guardar y recuperar las partidas.
 
-Las pruebas unitarias se encuentran en:
+Las pruebas unitarias están organizadas en los siguientes paquetes:
 
-`test/ec/edu/ups/modelo/TableroTest.java`
+- test/ec/edu/ups/modelo/TableroTest.java
+- test/ec/edu/ups/controlador/AccionJuegoTest.java
+- test/ec/edu/ups/persistencia/GestorArchivosTest.java
+- test/ec/edu/ups/vista/VistaConsolaTest.java
 
 ## Requisitos
 
@@ -63,4 +66,13 @@ El programa utiliza serialización de objetos Java para conservar el estado del 
 
 ## Pruebas unitarias
 
-El proyecto incorpora pruebas con JUnit 5 en `TableroTest.java`, que verifican la creación del tablero, la distribución de minas, el cálculo de minas adyacentes, el descubrimiento de casillas, el marcado, las coordenadas inválidas y las condiciones de victoria y derrota.
+El proyecto utiliza JUnit 5 para verificar el funcionamiento de sus componentes.
+
+Se incorporaron pruebas para:
+
+- **TableroTest:** comprueba la creación del tablero, las minas, el descubrimiento de casillas, las marcas y las condiciones de victoria y derrota.
+- **AccionJuegoTest:** comprueba las acciones de descubrir y marcar mediante herencia y polimorfismo.
+- **GestorArchivosTest:** verifica el guardado, la recuperación y el manejo de archivos inválidos.
+- **VistaConsolaTest:** comprueba la validación de las entradas del menú.
+
+El conjunto de pruebas contiene 19 casos que fueron ejecutados satisfactoriamente en Eclipse.
