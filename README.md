@@ -28,9 +28,10 @@ El proyecto utiliza una organización por paquetes basada en el patrón Modelo-V
 - **vista:** contiene VistaConsola.java, encargada de la interacción con el usuario.
 - **persistencia:** contiene GestorArchivos.java, encargado de guardar y recuperar las partidas.
 
-Las pruebas unitarias están organizadas en los siguientes paquetes:
+Las pruebas unitarias están organizadas en los siguientes archivos:
 
 - test/ec/edu/ups/modelo/TableroTest.java
+- test/ec/edu/ups/modelo/JugadorTest.java
 - test/ec/edu/ups/controlador/AccionJuegoTest.java
 - test/ec/edu/ups/persistencia/GestorArchivosTest.java
 - test/ec/edu/ups/vista/VistaConsolaTest.java
@@ -71,8 +72,9 @@ El proyecto utiliza JUnit 5 para verificar el funcionamiento de sus componentes.
 Se incorporaron pruebas para:
 
 - **TableroTest:** comprueba la creación del tablero, las minas, el descubrimiento de casillas, las marcas y las condiciones de victoria y derrota.
+- **JugadorTest:** verifica la inicialización del jugador, sus movimientos, el registro de marcas, sus getters y setters y su estado de ganador.
 - **AccionJuegoTest:** comprueba las acciones de descubrir y marcar mediante herencia y polimorfismo.
 - **GestorArchivosTest:** verifica el guardado, la recuperación y el manejo de archivos inválidos.
 - **VistaConsolaTest:** comprueba la validación de las entradas del menú.
 
-El conjunto de pruebas contiene 19 casos que fueron ejecutados satisfactoriamente en Eclipse.
+El conjunto de pruebas contiene 27 casos ejecutados satisfactoriamente en Eclipse.
